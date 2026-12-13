@@ -225,4 +225,4 @@ This project is released under the [MIT License](LICENSE).
 
 ## Disclaimer
 
-AlexNidaa is an academic SSDLC concept and prototype portfolio. It must not be used as a production crisis-management or healthcare system without independent legal review, security testing, privacy impact assessment, operational certification, and compliance validation..
+AlexNidaa is an academic SSDLC concept and prototype portfolio. It must not be used as a production crisis-management or healthcare system without independent legal review, security testing, privacy impact assessment, operational certification, and compliance validation.
