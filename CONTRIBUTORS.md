@@ -4,7 +4,7 @@ AlexNidaa Project Team · five workstreams. Replace the pending cells with verif
 
 | Role | Name / GitHub profile | Contribution |
 |---|---|---|
-| 1 | Pending confirmation | Business context, SRS, risk register, compliance mapping, SRTM |
+| 1 | yysef19 | Business context, SRS, risk register, compliance mapping, SRTM |
 | 2 | Pending confirmation | Confidentiality design, classification, masking, sharing, metadata and watermark prototype |
 | 3 | Pending confirmation | Integrity engineering, local SQLite and audit prototype |
 | 4 | kirollos-maged | Availability and recovery architecture, sizing, calculation script |
