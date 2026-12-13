@@ -79,4 +79,6 @@ The academic baseline is **72-hour room lifetime, 15-minute idle timeout and 90-
 
 Built by five contributors for an academic secure software development project at Alexandria National University (Fall 2026). Each workstream has its own contribution credit; contributors should fill in their own verified names and profile links in [CONTRIBUTORS.md](CONTRIBUTORS.md). No institutional endorsement is implied.
 
-**Publication gate:** keep private until all contributors approve the release, review synthetic fixture identifiers and generated images, and agree on redistribution rights and license. No open-source license has been selected. See [license status](LICENSE_STATUS.md).
+**License:** This project is distributed under the [MIT License](LICENSE).
+
+Contributors are responsible for confirming publication rights and ensuring that no sensitive data or credentials are included.
