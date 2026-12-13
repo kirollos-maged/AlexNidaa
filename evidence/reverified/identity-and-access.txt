@@ -1,0 +1,42 @@
+E01-01 | Official primary factor alone rejected | expected=True | observed=True | PASS
+E01-02 | TOTP without primary factor rejected | expected=True | observed=True | PASS
+E01-03 | Both staff factors accepted | expected=True | observed=True | PASS
+E01-04 | Same TOTP step replay rejected | expected=True | observed=True | PASS
+E01-05 | Activated volunteer SMS OTP accepted | expected=True | observed=True | PASS
+E01-06 | SMS replay denied | expected=True | observed=True | PASS
+E01-07 | Dormant volunteer cannot obtain OTP or login | expected=True | observed=True | PASS
+E01-08 | Expired SMS OTP denied | expected=True | observed=True | PASS
+E02-01 | Room remains absent after request | expected=False | observed=False | PASS
+E02-02 | Requester cannot self-approve | expected=False | observed=False | PASS
+E02-03 | Commander without fresh MFA denied | expected=False | observed=False | PASS
+E02-04 | Distinct commander plus fresh TOTP at 300 s creates room | expected=True | observed=True | PASS
+E02-05 | Approval at 301 s rejected | expected=False | observed=False | PASS
+E02-06 | Consumed approval cannot be reused | expected=False | observed=False | PASS
+E03-01 | Failed login 1; locked status | expected=(True, False) | observed=(True, False) | PASS
+E03-02 | Failed login 2; locked status | expected=(True, False) | observed=(True, False) | PASS
+E03-03 | Failed login 3; locked status | expected=(True, False) | observed=(True, False) | PASS
+E03-04 | Failed login 4; locked status | expected=(True, False) | observed=(True, False) | PASS
+E03-05 | Failed login 5; locked status | expected=(True, True) | observed=(True, True) | PASS
+E03-06 | Correct factors during lockout denied | expected=True | observed=True | PASS
+E03-07 | Admin alert recorded | expected=True | observed=True | PASS
+E03-08 | Still locked at 899 s | expected=True | observed=True | PASS
+E03-09 | Can authenticate at 900 s | expected=True | observed=True | PASS
+E04-01 | Assigned treating doctor | expected=200 | observed=200 | PASS
+E04-02 | Paramedic upload | expected=200 | observed=200 | PASS
+E04-03 | Paramedic read | expected=403 | observed=403 | PASS
+E04-04 | Volunteer raw medical read | expected=403 | observed=403 | PASS
+E04-05 | Wrong agency | expected=403 | observed=403 | PASS
+E04-06 | Wrong active incident | expected=403 | observed=403 | PASS
+E04-07 | IDOR: change object ID | expected=403 | observed=403 | PASS
+E04-08 | Unknown object ID | expected=403 | observed=403 | PASS
+E05-01 | Session valid at 899 s inactivity | expected=True | observed=True | PASS
+E05-02 | Session invalid at 900 s inactivity | expected=401 | observed=401 | PASS
+E05-03 | Expired token removed | expected=True | observed=True | PASS
+E05-04 | Activity refreshes idle timer | expected=200 | observed=200 | PASS
+E05-05 | Still valid 800 s after activity | expected=200 | observed=200 | PASS
+E19-authz_ok | authz_ok outage yields generic denial | expected=(503, {'error': 'Service unavailable'}) | observed=(503, {'error': 'Service unavailable'}) | PASS
+E19-kms_ok | kms_ok outage yields generic denial | expected=(503, {'error': 'Service unavailable'}) | observed=(503, {'error': 'Service unavailable'}) | PASS
+E19-audit_ok | audit_ok outage yields generic denial | expected=(503, {'error': 'Service unavailable'}) | observed=(503, {'error': 'Service unavailable'}) | PASS
+E19-04 | Healthy dependencies restore authorized access | expected=200 | observed=200 | PASS
+
+RESULT: 40/40 checks passed.

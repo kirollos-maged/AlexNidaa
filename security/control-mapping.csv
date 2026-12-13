@@ -1,0 +1,27 @@
+﻿SR ID,Threat / Risk,Control,Principle,Evidence type,Evidence reference,Evidence status
+SR-01,R-06 Credential stuffing,Federated SSO + TOTP; activated volunteer SMS OTP,"P2,P4",Demo,E.5.1; B.6.4,Local run; IdP/SMS simulated
+SR-02,R-07 Rogue provisioning,"Distinct Duty Officer / Commander, MFA ≤300 s",P7,Walkthrough,E.5.2; A.1.2,Local run + scenario
+SR-03,R-06 Brute force,5 failures; 900 s lock; alert,P4,Demo,E.5.3; C.8,Local run; alert trace only
+SR-04,R-01 IDOR,"RBAC+ABAC on role, agency, active incident, object","P3,P2",Demo,E.5.4; B.7.2/B.10.2,Raw medical local run
+SR-05,R-05 Stale session,900 s inactivity; invalidate token,"P3,P2",Demo,E.5.5; B.7.3,Local run
+SR-06,R-05 Stale room access,72h TTL; revoke grants/links; cold archive,"P2,P3",Demo,B.6.3/B.10.5,Reported local run
+SR-07,R-08 Unlabelled upload,Mandatory 4-value label gate,"P2,P9",Review,B.3/B.10.4 step 1,Design + reported run
+SR-08,R-05 Stale archive access,AES-256-GCM; per-file DEK/per-room KEK; per-room archive re-wrap; 90-day retention,"P4,P8",Review,B.6.2; E.7,Design; 90-day baseline; erasure not tested
+SR-09,R-03 Map tampering in transit,TLS 1.3; mTLS; HSTS/pinning,"P6,P4",Review,B.6.1,Design only
+SR-10,R-01 PHI exposure,Server-side M-01–M-06 masking,"P3,P4",Demo,B.7/B.10.2,Reported local run
+SR-11,R-08 Malicious upload,"Allowlist, signature, size/metadata validation","P1,P6",Demo,C.3/C.10.3,Reported local run
+SR-12,R-02 SQL injection,"Prepared queries, FK/CHECK, atomic writes","P10,P4",Demo,C.4/C.10.1,Reported local run
+SR-13,R-03 GIS tampering,SHA-256 ingest/check before download; alert,"P10,P4",Demo,C.5/C.10.2,Reported local run
+SR-14,R-09 Missing/duplicate archives,Reconciliation counts/IDs; idempotent retries,"P10,P4",Review,C.6/C.10.4,Design + reported run
+SR-15,"R-07, R-14 Log abuse / leak","Append-only WORM, hash chain, anchor","P7,P4",Review,C.8/C.10.5,Design + reported run
+SR-16,R-04 DDoS/outage,Multi-AZ HA; 99.95% = 21.6 min/month,P4,Calculation,D.4/D.5/D.9.1; D-E01,Calculation executed; HA planned
+SR-17,R-04 Peak exhaustion,"Autoscale for 2,200 users/150 RPS; <2s",P4,Calculation,D.6/D.9.1; D-E02/03,Sizing calculation; load test planned
+SR-18,R-04 Service/data loss,Sync replication; RPO 0 active triage; RTO 5 ≤ MTD 15,"P4,P5",Calc / walkthrough,D.3/D.7/D.8/D.9.1; D-E04/05,Design/calcs; failover planned
+SR-19,R-09 Fail-open / error leak,"Deny by default, generic error when authz/KMS fail",P5,Walkthrough,E.5.6; C.8; D.4.2,Local run; D-E07 planned
+SR-20,R-10 Over-sharing,Public anonymous; Internal auth ≤24h; C/R room-only; revoke ≤60s,"P2,P3",Demo,B.10.4 steps 6–11,Reported local run
+SR-21,R-11 Metadata leakage,Strip EXIF/XMP from triage/logistics; preserve hazard geotags,"P1,P3",Demo,B.6.5/B.10.3,Image run; video unverified
+SR-22,R-10 Under-classification,Restricted/Confidential/Internal folder floors,"P2,P9",Demo,B.3/B.10.4 step 2,Upload run; reclass conflict
+SR-23,R-10 Unsafe downgrade,Owner only; Commander Public approval; audit; apply ≤5 min,"P7,P2",Demo,B.4/B.9/B.10.6,Reported run; floor/timing gap
+SR-24,R-12 Production PHI in test,Synthetic/static masking + zero-PII scan,"P1,P2",Review,B.5/B.7.4,Design; scan output absent
+SR-25,R-13 Credential dump/replay,Argon2id; hashed OTP/tokens; KMS encrypted seeds,"P4,P8",Review,B.5/B.6.4,Design; IAM inspection absent
+SR-26,R-14 Untraceable leak,Visible banner + covert watermark,"P4,P8",Demo,B.6.5/B.10.7,Image run; documents unverified

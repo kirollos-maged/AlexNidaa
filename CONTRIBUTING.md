@@ -1,0 +1,3 @@
+# Contributing
+
+Work in a branch and submit a pull request with the security requirement IDs, rationale, expected outcome and actual evidence. Preserve original evidence; place reruns under a separately identified run path. Do not label a planned test as executed. Update the matrix and report when a design decision changes. Run `python scripts/verify.py` before proposing changes. Never commit credentials, real patient data, private coursework or live agency information. Any changes to retention, classification, approval or recovery policy require team review. For publication, obtain contributor approval and confirm rights and licensing. Do not report this as production software.

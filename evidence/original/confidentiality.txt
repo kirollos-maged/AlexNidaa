@@ -1,0 +1,127 @@
+AlexNidaa Role 2 demo — run at 2026-12-10T21:39:37+02:00 — synthetic data only
+
+===== SR-10  GET /rooms/MR-2026-ALEX-09/triage/TR-0001  as treating_doctor =====
+HTTP 200
+{
+  "record_id": "TR-0001",
+  "room_id": "MR-2026-ALEX-09",
+  "incident_id": "INC-8841",
+  "full_name": "Mahmoud Adel Saeed",
+  "national_id": "29503150201234",
+  "date_of_birth": "1995-03-15",
+  "diagnosis": "Open tibia fracture; suspected crush injury",
+  "clinical_notes": "Found under 2nd-floor stairwell; conscious; family reachable via neighbour.",
+  "destination_hospital": "Al-Amiri University Hospital",
+  "label": "Restricted"
+}
+
+===== SR-10  GET /rooms/MR-2026-ALEX-09/triage/TR-0001  as police_officer =====
+HTTP 200
+{
+  "record_id": "TR-0001",
+  "room_id": "MR-2026-ALEX-09",
+  "full_name": "M***** A***** S*****",
+  "national_id": "XXXXXXXXXX1234",
+  "age_band": "30–39",
+  "diagnosis": "[REDACTED – MEDICAL]",
+  "destination_hospital": "Al-Amiri University Hospital"
+}
+
+===== SR-10  GET /rooms/MR-2026-ALEX-09/triage/TR-0001  as relief_ngo_volunteer =====
+HTTP 200
+{
+  "record_id": "TR-0001",
+  "age_band": "30–39",
+  "destination_hospital": "Al-Amiri University Hospital"
+}
+
+===== SR-10  GET /rooms/MR-2026-ALEX-09/triage/TR-0001  as paramedic =====
+HTTP 403
+{
+  "error": "write-only access to 01_Medical_Triage (SR-04)"
+}
+
+===== SR-10 / B.7.3  PATCH national_id with a masked value =====
+HTTP 422
+{"error": "masked value rejected for field 'national_id'"}
+
+===== SR-10  Sampling test (police + NGO responses) =====
+responses sampled: 100
+responses containing a real name or a 14-digit National ID: 0
+result: PASS
+
+===== SR-21  exiftool — triage photo BEFORE ingestion (as uploaded by paramedic) =====
+[IFD0]          Make                            : FieldPhone
+[IFD0]          Model                           : FP-X1
+[IFD0]          Artist                          : paramedic.u2231
+[Composite]     GPSLatitude                     : 31 deg 11' 28.03" N
+[Composite]     GPSLongitude                    : 29 deg 54' 52.42" E
+[Composite]     GPSPosition                     : 31 deg 11' 28.03" N, 29 deg 54' 52.42" E
+
+===== SR-21  exiftool — triage photo AFTER ingestion (stored in 01_Medical_Triage) =====
+(no Make/Model/Artist/GPS tags found)
+
+===== SR-21  exiftool — drone map AFTER ingestion (stored in 02_Hazard_&_Drone_Maps) =====
+[IFD0]          Make                            : DroneCam
+[IFD0]          Model                           : TH-640
+[IFD0]          Artist                          : civdef.u0412
+[Composite]     GPSLatitude                     : 31 deg 11' 28.03" N
+[Composite]     GPSLongitude                    : 29 deg 54' 52.42" E
+[Composite]     GPSPosition                     : 31 deg 11' 28.03" N, 29 deg 54' 52.42" E
+
+===== SR-07 / SR-22 / SR-20  Scenario walkthrough — MR-2026-ALEX-09 (simulated clock) =====
+1) Paramedic uploads injury photo to 01_Medical_Triage WITHOUT a label
+   -> HTTP 400  {"error": "sensitivity label required (SR-07)"}
+2) Paramedic uploads injury photo to 01_Medical_Triage labelled 'Internal'
+   -> HTTP 422  {"error": "label 'Internal' is below folder floor 'Restricted' (SR-22)"}
+3) Paramedic uploads injury photo to 01_Medical_Triage labelled 'Restricted'
+   -> HTTP 201  {"file_id": "F-0001", "folder": "01_Medical_Triage", "label": "Restricted"}
+4) Civil Defense uploads drone map to 02_Hazard_&_Drone_Maps labelled 'Confidential'
+   -> HTTP 201  {"file_id": "F-0002", "folder": "02_Hazard_&_Drone_Maps", "label": "Confidential"}
+5) Red Crescent uploads shelter roster to 03_Shelter_&_Logistics labelled 'Internal'
+   -> HTTP 201  {"file_id": "F-0003", "folder": "03_Shelter_&_Logistics", "label": "Internal"}
+6) Anonymous public link requested for the Confidential drone map (F-0002)
+   -> HTTP 403  {"error": "anonymous links allowed for Public files only; file is Confidential (SR-20)"}
+7) Authenticated link requested for the Internal shelter roster (F-0003)
+   -> HTTP 201  {"link_id": "L-001", "kind": "authenticated", "expires_at": "2026-12-11T02:18:00+02:00"}
+8) Link L-001 opened at T+23h59m
+   -> HTTP 200  {"file": "F-0003"}
+9) Link L-001 opened at T+24h00m
+   -> HTTP 403  {"error": "link expired"}
+10) Second authenticated link L-002 opened at T+5m00s (before revocation)
+   -> HTTP 200  {"file": "F-0003"}
+11) Owner revokes L-002 at T+5m01s; link opened at T+5m02s (limit: 60 s)
+   -> HTTP 403  {"error": "link revoked"}
+
+===== SR-06  TTL expiry (simulated clock, TTL = 72 h) =====
+T+71h59m scheduler events: none;  API call by civdef.u0412 -> HTTP 200
+T+72h00m scheduler events:
+   token revoked: paramedic.u2231
+   token revoked: civdef.u0412
+   token revoked: volunteer.rc0915
+   share link revoked: L-001
+   share link revoked: L-002
+   room storage -> cold (read-only), file keys re-wrapped under archive key
+member states: {"paramedic.u2231": "revoked", "civdef.u0412": "revoked", "volunteer.rc0915": "suspended"}
+API call by civdef.u0412 -> HTTP 403 {"error": "account revoked"}
+
+===== SR-23  Controlled reclassification =====
+a) Police officer (not owner) changes label of shelter roster F-0003
+   -> HTTP 403 {"error": "only the Data Owner (redcrescent.sup07) may reclassify F-0003"}
+b) Data Owner upgrades F-0003 Internal -> Restricted
+   -> HTTP 200
+c) Data Owner requests downgrade of drone map F-0002 Confidential -> Public
+   -> HTTP 202 {"status": "pending Crisis Commander approval", "file_id": "F-0002"}
+d) Crisis Commander approves the downgrade
+   -> HTTP 200
+Audit log entries written (SR-15):
+{"event": "label_changed", "file_id": "F-0003", "old_label": "Internal", "new_label": "Restricted", "actor": "redcrescent.sup07", "justification": "Roster found to contain injured persons' names", "timestamp": "2026-12-10T21:39:36+02:00"}
+{"event": "label_changed", "file_id": "F-0002", "old_label": "Confidential", "new_label": "Public", "actor": "civdef.director", "approved_by": "commander.u0003", "justification": "Release evacuation map to citizens", "timestamp": "2026-12-10T21:39:36+02:00"}
+
+===== SR-26  Overt banner + covert forensic watermark =====
+visible banner      : RESTRICTED - u2231 - 2026-12-10 21:39
+embedded (hidden)   : viewer=u2231 room=R09 time=2026-12-10 21:39
+image change        : PSNR 36.1 dB vs. un-watermarked copy (no visible difference side by side)
+PNG as downloaded          -> viewer=u2231 room=R09 time=2026-12-10 21:39  match=True
+JPEG re-compressed q=90    -> viewer=u2231 room=R09 time=2026-12-10 21:39  match=True
+JPEG re-compressed q=75    -> viewer=u2231 room=R09 time=2026-12-10 21:39  match=True

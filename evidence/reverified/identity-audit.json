@@ -1,0 +1,256 @@
+[
+  {
+    "seq": 1,
+    "timestamp": "2026-12-10T02:00:00+00:00",
+    "event": "auth_failure",
+    "actor_token": "doctor",
+    "result": "denied"
+  },
+  {
+    "seq": 2,
+    "timestamp": "2026-12-10T02:00:00+00:00",
+    "event": "auth_failure",
+    "actor_token": "doctor",
+    "result": "denied"
+  },
+  {
+    "seq": 3,
+    "timestamp": "2026-12-10T02:00:00+00:00",
+    "event": "auth_success",
+    "actor_token": "doctor",
+    "result": "success"
+  },
+  {
+    "seq": 4,
+    "timestamp": "2026-12-10T02:00:00+00:00",
+    "event": "auth_failure",
+    "actor_token": "doctor",
+    "result": "denied"
+  },
+  {
+    "seq": 5,
+    "timestamp": "2026-12-10T02:00:00+00:00",
+    "event": "auth_success",
+    "actor_token": "volunteer",
+    "result": "success"
+  },
+  {
+    "seq": 6,
+    "timestamp": "2026-12-10T02:00:00+00:00",
+    "event": "auth_failure",
+    "actor_token": "volunteer",
+    "result": "denied"
+  },
+  {
+    "seq": 7,
+    "timestamp": "2026-12-10T02:00:00+00:00",
+    "event": "auth_failure",
+    "actor_token": "dormant",
+    "result": "denied"
+  },
+  {
+    "seq": 8,
+    "timestamp": "2026-12-10T02:02:00+00:00",
+    "event": "auth_failure",
+    "actor_token": "volunteer",
+    "result": "denied"
+  },
+  {
+    "seq": 9,
+    "timestamp": "2026-12-10T02:02:00+00:00",
+    "event": "auth_success",
+    "actor_token": "officer",
+    "result": "success"
+  },
+  {
+    "seq": 10,
+    "timestamp": "2026-12-10T02:02:00+00:00",
+    "event": "auth_success",
+    "actor_token": "commander",
+    "result": "success"
+  },
+  {
+    "seq": 11,
+    "timestamp": "2026-12-10T02:02:00+00:00",
+    "event": "room_requested",
+    "actor_token": "officer",
+    "result": "success",
+    "room_id": "MR-2026-ALEX-09"
+  },
+  {
+    "seq": 12,
+    "timestamp": "2026-12-10T02:07:00+00:00",
+    "event": "room_approved",
+    "actor_token": "commander",
+    "result": "success",
+    "room_id": "MR-2026-ALEX-09"
+  },
+  {
+    "seq": 13,
+    "timestamp": "2026-12-10T02:07:00+00:00",
+    "event": "room_created",
+    "actor_token": "commander",
+    "result": "success",
+    "room_id": "MR-2026-ALEX-09"
+  },
+  {
+    "seq": 14,
+    "timestamp": "2026-12-10T02:07:00+00:00",
+    "event": "room_requested",
+    "actor_token": "officer",
+    "result": "success",
+    "room_id": "MR-2026-ALEX-09"
+  },
+  {
+    "seq": 15,
+    "timestamp": "2026-12-10T02:12:01+00:00",
+    "event": "auth_failure",
+    "actor_token": "medic",
+    "result": "denied"
+  },
+  {
+    "seq": 16,
+    "timestamp": "2026-12-10T02:12:01+00:00",
+    "event": "auth_failure",
+    "actor_token": "medic",
+    "result": "denied"
+  },
+  {
+    "seq": 17,
+    "timestamp": "2026-12-10T02:12:01+00:00",
+    "event": "auth_failure",
+    "actor_token": "medic",
+    "result": "denied"
+  },
+  {
+    "seq": 18,
+    "timestamp": "2026-12-10T02:12:01+00:00",
+    "event": "auth_failure",
+    "actor_token": "medic",
+    "result": "denied"
+  },
+  {
+    "seq": 19,
+    "timestamp": "2026-12-10T02:12:01+00:00",
+    "event": "auth_failure",
+    "actor_token": "medic",
+    "result": "denied"
+  },
+  {
+    "seq": 20,
+    "timestamp": "2026-12-10T02:12:01+00:00",
+    "event": "account_locked",
+    "actor_token": "medic",
+    "result": "denied",
+    "lock_seconds": 900,
+    "admin_alert": true
+  },
+  {
+    "seq": 21,
+    "timestamp": "2026-12-10T02:12:01+00:00",
+    "event": "auth_failure",
+    "actor_token": "medic",
+    "result": "denied"
+  },
+  {
+    "seq": 22,
+    "timestamp": "2026-12-10T02:27:00+00:00",
+    "event": "auth_failure",
+    "actor_token": "medic",
+    "result": "denied"
+  },
+  {
+    "seq": 23,
+    "timestamp": "2026-12-10T02:27:01+00:00",
+    "event": "auth_success",
+    "actor_token": "medic",
+    "result": "success"
+  },
+  {
+    "seq": 24,
+    "timestamp": "2026-12-10T02:27:01+00:00",
+    "event": "auth_success",
+    "actor_token": "doctor",
+    "result": "success"
+  },
+  {
+    "seq": 25,
+    "timestamp": "2026-12-10T02:27:01+00:00",
+    "event": "auth_success",
+    "actor_token": "outsider",
+    "result": "success"
+  },
+  {
+    "seq": 26,
+    "timestamp": "2026-12-10T02:27:01+00:00",
+    "event": "auth_success",
+    "actor_token": "other_incident",
+    "result": "success"
+  },
+  {
+    "seq": 27,
+    "timestamp": "2026-12-10T02:27:01+00:00",
+    "event": "auth_success",
+    "actor_token": "volunteer",
+    "result": "success"
+  },
+  {
+    "seq": 28,
+    "timestamp": "2026-12-10T02:27:01+00:00",
+    "event": "restricted_download",
+    "actor_token": "doctor",
+    "result": "success",
+    "room_id": "MR-2026-ALEX-09",
+    "object_id": "F-0001"
+  },
+  {
+    "seq": 29,
+    "timestamp": "2026-12-10T02:27:01+00:00",
+    "event": "file_uploaded",
+    "actor_token": "medic",
+    "result": "success",
+    "room_id": "MR-2026-ALEX-09",
+    "object_id": "F-0001"
+  },
+  {
+    "seq": 30,
+    "timestamp": "2026-12-10T02:42:01+00:00",
+    "event": "session_expired",
+    "actor_token": "doctor",
+    "result": "denied"
+  },
+  {
+    "seq": 31,
+    "timestamp": "2026-12-10T02:42:01+00:00",
+    "event": "auth_success",
+    "actor_token": "doctor",
+    "result": "success"
+  },
+  {
+    "seq": 32,
+    "timestamp": "2026-12-10T02:55:21+00:00",
+    "event": "restricted_download",
+    "actor_token": "doctor",
+    "result": "success",
+    "room_id": "MR-2026-ALEX-09",
+    "object_id": "F-0001"
+  },
+  {
+    "seq": 33,
+    "timestamp": "2026-12-10T03:08:41+00:00",
+    "event": "restricted_download",
+    "actor_token": "doctor",
+    "result": "success",
+    "room_id": "MR-2026-ALEX-09",
+    "object_id": "F-0001"
+  },
+  {
+    "seq": 34,
+    "timestamp": "2026-12-10T03:08:41+00:00",
+    "event": "restricted_download",
+    "actor_token": "doctor",
+    "result": "success",
+    "room_id": "MR-2026-ALEX-09",
+    "object_id": "F-0001"
+  }
+]

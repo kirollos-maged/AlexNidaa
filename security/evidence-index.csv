@@ -1,0 +1,27 @@
+SR ID,Workstream owner,Control summary,Evidence artifact (repository path),Scope / original status
+SR-01,Role 5,Federated SSO + TOTP; activated volunteer SMS OTP,evidence/original/identity-and-access.txt,Local run; IdP/SMS simulated
+SR-02,Role 5,"Distinct Duty Officer / Commander, MFA ≤300 s",evidence/original/identity-and-access.txt,Local run + scenario
+SR-03,Role 5,5 failures; 900 s lock; alert,evidence/original/identity-and-access.txt,Local run; alert trace only
+SR-04,Role 5,"RBAC+ABAC on role, agency, active incident, object",evidence/original/identity-and-access.txt,Raw medical local run
+SR-05,Role 5,900 s inactivity; invalidate token,evidence/original/identity-and-access.txt,Local run
+SR-06,Role 2,72h TTL; revoke grants/links; cold archive,evidence/original/confidentiality.txt,Reported local run
+SR-07,Role 2,Mandatory 4-value label gate,evidence/original/confidentiality.txt,Design + reported run
+SR-08,Role 2,AES-256-GCM; per-file DEK/per-room KEK; per-room archive re-wrap; 90-day retention,docs/Architecture.md; docs/Decisions.md,Design; 90-day baseline; erasure not tested
+SR-09,Role 2,TLS 1.3; mTLS; HSTS/pinning,docs/Architecture.md; docs/Decisions.md,Design only
+SR-10,Role 2,Server-side M-01–M-06 masking,evidence/original/confidentiality.txt,Reported local run
+SR-11,Role 3,"Allowlist, signature, size/metadata validation",evidence/original/integrity.txt,Reported local run
+SR-12,Role 3,"Prepared queries, FK/CHECK, atomic writes",evidence/original/integrity.txt,Reported local run
+SR-13,Role 3,SHA-256 ingest/check before download; alert,evidence/original/integrity.txt,Reported local run
+SR-14,Role 3,Reconciliation counts/IDs; idempotent retries,evidence/original/integrity.txt,Design + reported run
+SR-15,Role 3,"Append-only WORM, hash chain, anchor",evidence/original/integrity.txt,Design + reported run
+SR-16,Role 4,Multi-AZ HA; 99.95% = 21.6 min/month,evidence/original/availability.txt,Calculation executed; HA planned
+SR-17,Role 4,"Autoscale for 2,200 users/150 RPS; <2s",evidence/original/availability.txt,Sizing calculation; load test planned
+SR-18,Role 4,Sync replication; RPO 0 active triage; RTO 5 ≤ MTD 15,evidence/original/availability.txt,Design/calcs; failover planned
+SR-19,Role 5,"Deny by default, generic error when authz/KMS fail",evidence/original/identity-and-access.txt,Local run; D-E07 planned
+SR-20,Role 2,Public anonymous; Internal auth ≤24h; C/R room-only; revoke ≤60s,evidence/original/confidentiality.txt,Reported local run
+SR-21,Role 2,Strip EXIF/XMP from triage/logistics; preserve hazard geotags,evidence/original/confidentiality.txt,Image run; video unverified
+SR-22,Role 2,Restricted/Confidential/Internal folder floors,evidence/original/confidentiality.txt,Upload run; reclass conflict
+SR-23,Role 2,Owner only; Commander Public approval; audit; apply ≤5 min,evidence/original/confidentiality.txt,Reported run; floor/timing gap
+SR-24,Role 2,Synthetic/static masking + zero-PII scan,docs/Architecture.md; docs/Decisions.md,Design; scan output absent
+SR-25,Role 2,Argon2id; hashed OTP/tokens; KMS encrypted seeds,docs/Architecture.md; docs/Decisions.md,Design; IAM inspection absent
+SR-26,Role 2,Visible banner + covert watermark,evidence/original/confidentiality.txt,Image run; documents unverified

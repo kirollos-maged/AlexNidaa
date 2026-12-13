@@ -1,0 +1,27 @@
+SR ID,Public requirement summary,Baseline note
+SR-01,Require MFA for official agency personnel; SMS OTP for activated volunteers.,Academic SRS summary; not proof of implementation
+SR-02,Require Duty Officer initiation and distinct Crisis Commander MFA approval within 5 minutes for a new Mission Room.,Academic SRS summary; not proof of implementation
+SR-03,Lock account for 15 minutes after 5 consecutive failed authentication attempts; avoid permanent denial of service.,Academic SRS summary; not proof of implementation
+SR-04,Enforce RBAC and ABAC to isolate rooms by assigned agency and active incident ID.,Academic SRS summary; not proof of implementation
+SR-05,Terminate sessions and invalidate tokens after 15 minutes of inactivity.,Academic SRS summary; not proof of implementation
+SR-06,"At room TTL (default 72 hours), revoke room access and move contents to read-only cold storage.",Academic SRS summary; not proof of implementation
+SR-07,"Require one of Public, Internal, Confidential, Restricted before accepting uploads.",Academic SRS summary; not proof of implementation
+SR-08,Encrypt Confidential/Restricted files using AES-256-GCM envelope encryption with per-file DEK and per-room KMS key; on closure re-wrap under legal-controlled room-specific archive key; cryptographic erasure after 90 days from archive entry (integration baseline).,90-day integration baseline supersedes original five-year assumption
+SR-09,"Encrypt data in transit between field devices, web portals and cloud storage with TLS 1.3.",Academic SRS summary; not proof of implementation
+SR-10,"Mask patient names, National IDs, birth dates, diagnoses and clinical notes server-side for non-treating roles; NGOs receive minimal age-band/destination-hospital projection.",Academic SRS summary; not proof of implementation
+SR-11,"Validate upload allowlist (PDF, JPG, PNG, MP4, GeoJSON), max 50 MB; sanitize metadata according to length and format.",Academic SRS summary; not proof of implementation
+SR-12,Use parameterized statements for database queries and enforce foreign-key referential integrity.,Academic SRS summary; not proof of implementation
+SR-13,Generate SHA-256 at ingestion; verify before download; block and alert on mismatch.,Academic SRS summary; not proof of implementation
+SR-14,Reconcile nightly archive transfers by counts and file IDs; detect missing/duplicates; support idempotent retries.,Academic SRS summary; not proof of implementation
+SR-15,"Record auth, room creation, permission changes and file operations in append-only tamper-evident audit log.",Academic SRS summary; not proof of implementation
+SR-16,"Maintain 99.95% monthly availability target, max 21.6 minutes downtime per 30-day month.",Academic SRS summary; not proof of implementation
+SR-17,"Support 2,200 concurrent users at 150 requests/s with API response below 2 seconds.",Academic SRS summary; not proof of implementation
+SR-18,Recover critical functions within RTO 5 min versus MTD 15 min; active triage RPO 0 via synchronous replication.,Academic SRS summary; not proof of implementation
+SR-19,Deny access by default and return generic errors without stack traces if authorization or KMS is unreachable.,Academic SRS summary; not proof of implementation
+SR-20,Anonymous links only for Public; Internal authenticated links expire within 24 h; Confidential/Restricted room-only; revocation effective within 60 s.,Academic SRS summary; not proof of implementation
+SR-21,"Remove EXIF/XMP (GPS, device IDs, author names) from Medical Triage/Logistics images and videos before storage; retain protected hazard geotags.",Academic SRS summary; not proof of implementation
+SR-22,"Enforce minimum label Restricted for Medical, Confidential for Hazard, Internal for Logistics; reject lower upload labels.",Academic SRS summary; not proof of implementation
+SR-23,"Originating agency Data Owner alone changes labels; Public downgrade additionally requires Commander approval; apply controls within 5 min and audit old/new label, actor, justification, timestamp.",Academic SRS summary; not proof of implementation
+SR-24,Use synthetic or statically masked non-production data; pre-release scan must find zero production patient names or National IDs.,Academic SRS summary; not proof of implementation
+SR-25,"Store passwords as Argon2id (memory ≥19 MiB, iterations ≥2, unique 16-byte salt); hash OTPs and session/share tokens; encrypt TOTP seeds under KMS; no retrievable plaintext credentials.",Academic SRS summary; not proof of implementation
+SR-26,Apply visible Restricted/user/time banner and hidden user/room/time forensic watermark to every Restricted document or image rendered/downloaded.,Academic SRS summary; not proof of implementation

@@ -1,0 +1,28 @@
+===== D-E01  SR-16 SLA downtime (30-day month = 720 h) =====
+A = 99.90% -> max downtime = 43.2 min
+A = 99.95% -> max downtime = 21.6 min
+
+===== D.3  RTO <= MTD check =====
+CBF-01               RTO 5 <= MTD 15 -> True (margin 10 min)
+CBF-02 triage        RTO 5 <= MTD 15 -> True (margin 10 min)
+CBF-02 other files   RTO 5 <= MTD 15 -> True (margin 10 min)
+CBF-03               RTO 5 <= MTD 15 -> True (margin 10 min)
+
+===== D.7.1  RPO-driven recovery-point frequency =====
+RPO 5 min -> interval <= 5 min -> 12/hour -> 288/day
+RPO 0 -> no backup interval can satisfy it -> synchronous commit required
+
+===== D.6  Capacity (SR-17) =====
+peak 2200 users x1.5 = 3300; 150 RPS x1.5 = 225 RPS burst target
+traffic mix at 150 RPS: mobile 105 RPS, desktop 45 RPS
+3/AZ = 9 instances: nominal 270 RPS; after one AZ lost 6 instances = 180 RPS | >=150: True | >=225 burst: False
+4/AZ = 12 instances: nominal 360 RPS; after one AZ lost 8 instances = 240 RPS | >=150: True | >=225 burst: True
+Decision: 4 instances per AZ (12 total) so burst target survives a zone loss.
+
+===== D.8  Runbook timeline (targets from detection) =====
+1 Detection              by minute 1
+2 Assessment             by minute 2
+3 Failover               by minute 3
+4 Data recovery          by minute 4
+5 Service restoration    by minute 5
+Restoration at minute 5 <= RTO 5 <= MTD 15 -> margin 10 min

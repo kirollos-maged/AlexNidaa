@@ -1,0 +1,68 @@
+
+===== SR-12  SQL injection: vulnerable query vs parameterized query =====
+attacker input for 'search files in my room': x' UNION SELECT user_id, username, password_hash, 'x', 'x', 0 FROM users --
+
+[A] string-concatenated query (NOT used by AlexNidaa):
+   rows returned: 2
+   LEAK -> (1, 'civdef.u0412', 'argon2id$SYNTH$aaaa1111')
+   LEAK -> (2, 'paramedic.u2231', 'argon2id$SYNTH$bbbb2222')
+
+[B] parameterized query (SR-12):
+   rows returned: 0 -> payload treated as plain text
+   normal search 'roster' -> [('F-0003', 'shelter_roster.pdf', 'Internal')]
+
+===== SR-12  Referential integrity and CHECK constraints =====
+file in non-existent room        : REJECTED (FOREIGN KEY constraint failed)
+label outside the four values    : REJECTED (CHECK constraint failed: label IN ('Public','Internal','Confidential','Restricted'))
+delete room that still has files : REJECTED (FOREIGN KEY constraint failed)
+hash row without a file          : REJECTED (FOREIGN KEY constraint failed)
+
+===== SR-12 / SR-19  Single unit of work and fail-secure on audit failure =====
+1) ingest with invalid label : rolled back; counts before {'files': 3, 'integrity_ref': 3} after {'files': 3, 'integrity_ref': 3}
+2) audit store down         : ingest DENIED (audit store unavailable); counts {'files': 3, 'integrity_ref': 3} | object stored: False
+
+===== SR-13  Hash verification before download =====
+reference SHA-256 stored at ingestion: b3e7495144dc12040d096b9b361754999a5981af1564ec8fce15f2a647e77821
+1) untouched file      -> (200, 'delivered')
+2) one coordinate edited (31.2001 -> 31.2091), SHA-256 now: 7545026b17992590ca90acdd6c61ae170e19a966f1d66051ab4b2174044494c1
+   download attempt    -> (409, 'blocked: integrity check failed, administrators alerted')
+
+===== SR-13  Insert-only reference table, forged reference and audit cross-check =====
+1) application role UPDATE of reference hash -> REJECTED (integrity_ref is insert-only)
+2) privileged attacker drops the trigger, edits the object AND its reference hash
+   download check alone -> (200, 'delivered') <- fooled: object and reference agree
+   cross-check vs audit copy F-0002 -> MISMATCH (reference differs from hash logged at upload)
+   cross-check vs audit copy F-0003 -> OK (reference matches audit copy)
+3) cost: SHA-256 of a 50 MB file took 38 ms on this machine (response target: 2000 ms, SR-17)
+
+===== SR-11  Input validation rules (accept / reject) =====
+upload triage_17.pdf             2 MB label=Restricted   -> ACCEPT
+upload map.geojson               1 MB label=Confidential -> ACCEPT
+upload payload.exe               1 MB label=Public       -> REJECT (extension not on allowlist)
+upload big_video.mp4            51 MB label=Internal     -> REJECT (size outside 1 B - 50 MB)
+upload renamed.pdf               1 MB label=Internal     -> REJECT (content does not match extension)
+upload ../../etc/passwd.pdf      1 MB label=Public       -> REJECT (name format)
+upload sheet.pdf                 1 MB label=TopSecret    -> REJECT (label not one of four values)
+national id 29901010212345   -> ACCEPT
+national id 2990101021234    -> REJECT (must be exactly 14 digits)
+national id 49901010212345   -> REJECT (century digit must be 2 or 3)
+national id 29913010212345   -> REJECT (invalid birth date)
+national id 29901019912345   -> REJECT (unknown governorate code)
+national id 2990101021234X   -> REJECT (must be exactly 14 digits)
+
+===== SR-14  Nightly archival batch: reconciliation and safe retry =====
+attempt 1: network drop after 4 files -> ALERT, batch marked FAILED, no commit
+   reconcile: {'batch': 'B-20261210', 'source': 6, 'dest': 4, 'missing': ['F-0005', 'F-0006'], 'duplicates_or_unexpected': []}
+attempt 2: transfer finished
+   reconcile: {'batch': 'B-20261210', 'source': 6, 'dest': 6, 'missing': [], 'duplicates_or_unexpected': []}
+injected duplicate -> {'batch': 'B-20261210', 'source': 6, 'dest': 7, 'missing': [], 'duplicates_or_unexpected': ['F-0003-copy']} -> ALERT, commit blocked
+
+===== SR-15  Audit log: append-only enforcement, hash chain and anchor =====
+entries: 6 | chain valid: (True, None)
+1) application role UPDATE of an entry -> REJECTED (audit_log is append-only)
+2) application role DELETE of an entry -> REJECTED (audit_log is append-only)
+3) storage-level attacker removes the triggers and edits entry 2
+   chain valid: (False, 2)
+   entry restored -> chain valid: (True, None)
+4) attacker deletes the last entry (seq 6) -> chain valid: (False, 'tail missing (anchor says seq 6, log ends at 5)')
+sample entry: {"actor": "user1", "event": "file_uploaded", "file_id": "F-0001", "label": "Confidential", "seq": 1, "sha256": "b3e7495144dc12040d096b9b361754999a5981af1564ec8fce15f2a647e77821", "ts": "2026-12-10T21:40:01+02:00"}
